@@ -5,7 +5,8 @@
 The same command runs on CPU and GPU: PyTorch and JAX use the GPU when they
 find one. Each (network, option) pair runs in its own process, so that its
 peak memory is its own and a crash or timeout does not stop the benchmark.
-Options: --dense stores the full matrix, --large adds the large networks.
+Options: --dense stores the full matrix, --large adds the large networks,
+--chunk-bytes sets the memory of one block of rows (try 2**27 on a GPU).
 """
 
 import argparse
@@ -17,6 +18,7 @@ import subprocess
 import sys
 import time
 
+import common
 import networks
 from common import fit
 
@@ -94,6 +96,7 @@ def main():
     parser.add_argument("output", nargs="?", default="results.json")
     parser.add_argument("--dense", action="store_true")
     parser.add_argument("--large", action="store_true")
+    parser.add_argument("--chunk-bytes", type=int, default=common.CHUNK_BYTES)
     parser.add_argument("--timeout", type=float, default=1200, help="seconds per pair")
     parser.add_argument("--one", nargs=2, help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -105,8 +108,17 @@ def main():
     names = networks.NETWORKS + (networks.LARGE_NETWORKS if args.large else [])
     # Numba never stores the matrix, so it has no dense variant.
     options = [o for o in OPTIONS if not (args.dense and o == "opt_numba")]
-    env = dict(os.environ, KERNEL_DENSE="1" if args.dense else "0")
-    output = {"dense": args.dense, "environment": environment(), "results": []}
+    env = dict(
+        os.environ,
+        KERNEL_DENSE="1" if args.dense else "0",
+        KERNEL_CHUNK_BYTES=str(args.chunk_bytes),
+    )
+    output = {
+        "dense": args.dense,
+        "chunk_bytes": args.chunk_bytes,
+        "environment": environment(),
+        "results": [],
+    }
     for option in options:
         for name in names:  # ordered by size: stop an option at its first failure
             command = [sys.executable, __file__, "--one", option, name]

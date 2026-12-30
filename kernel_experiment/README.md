@@ -50,6 +50,8 @@ it finds one, and JAX does once installed with GPU support
 
 - `--large` adds the networks above 100 000 nodes (up to 916 428)
 - `--dense` keeps the full matrix in memory, to see where that stops working
+- `--chunk-bytes` sets the memory of one block of rows (default 1 MB, which is
+  best on a CPU; try `134217728`, that is 128 MB, on a GPU)
 - `--timeout` sets the seconds allowed per option and network (default 1200)
 
 Each operation is timed twice and the faster call is kept, so that compilation

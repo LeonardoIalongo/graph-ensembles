@@ -2,7 +2,10 @@
 
 import os
 
-CHUNK_BYTES = 2**27  # memory allowed for one (rows x N) block of float64
+# Memory allowed for one (rows x N) block of float64. On a CPU, blocks that
+# fit in the cache (about 1 MB) are several times faster than large ones; on a
+# GPU larger blocks are expected to be better.
+CHUNK_BYTES = int(os.environ.get("KERNEL_CHUNK_BYTES", 2**20))
 DENSE = os.environ.get("KERNEL_DENSE") == "1"  # store the whole N x N matrix
 
 
