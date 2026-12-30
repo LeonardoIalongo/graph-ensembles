@@ -667,17 +667,17 @@ class MultiDiGraphEnsemble(DiGraphEnsemble):
                 self.selfloops,
             )
             self._exp_degree_label = sp.dok_array((self.num_vertices, self.num_labels))
-            self._exp_degree_label._update(res[0])
+            self._exp_degree_label.update(res[0].items())
             self._exp_degree_label = self._exp_degree_label.tocsr()
             self._exp_out_degree_label = sp.dok_array(
                 (self.num_vertices, self.num_labels)
             )
-            self._exp_out_degree_label._update(res[1])
+            self._exp_out_degree_label.update(res[1].items())
             self._exp_out_degree_label = self._exp_out_degree_label.tocsr()
             self._exp_in_degree_label = sp.dok_array(
                 (self.num_vertices, self.num_labels)
             )
-            self._exp_in_degree_label._update(res[2])
+            self._exp_in_degree_label.update(res[2].items())
             self._exp_in_degree_label = self._exp_in_degree_label.tocsr()
 
         return self._exp_degree_label
