@@ -667,17 +667,17 @@ class MultiDiGraphEnsemble(DiGraphEnsemble):
                 self.selfloops,
             )
             self._exp_degree_label = sp.dok_array((self.num_vertices, self.num_labels))
-            self._exp_degree_label._update(res[0])
+            self._exp_degree_label.update(res[0].items())
             self._exp_degree_label = self._exp_degree_label.tocsr()
             self._exp_out_degree_label = sp.dok_array(
                 (self.num_vertices, self.num_labels)
             )
-            self._exp_out_degree_label._update(res[1])
+            self._exp_out_degree_label.update(res[1].items())
             self._exp_out_degree_label = self._exp_out_degree_label.tocsr()
             self._exp_in_degree_label = sp.dok_array(
                 (self.num_vertices, self.num_labels)
             )
-            self._exp_in_degree_label._update(res[2])
+            self._exp_in_degree_label.update(res[2].items())
             self._exp_in_degree_label = self._exp_in_degree_label.tocsr()
 
         return self._exp_degree_label
@@ -1069,17 +1069,17 @@ class MultiDiGraphEnsemble(DiGraphEnsemble):
             if n != m:
                 ind = prop_out[0] == i
                 if not np.any(ind):
-                    return -np.infty
+                    return -np.inf
                 if np.any(prop_out[1][ind] == 0):
-                    return -np.infty
+                    return -np.inf
 
                 j_list = indices[n:m]
                 for j in j_list:
                     ind = prop_in[0] == j
                     if not np.any(ind):
-                        return -np.infty
+                        return -np.inf
                     if np.any(prop_in[1][ind] == 0):
-                        return -np.infty
+                        return -np.inf
 
         # Now compute likelihood due to non-zero values of pijk
         for i, out_i in zip(prop_out[0], prop_out[1]):
