@@ -1,13 +1,15 @@
 """Numba option: explicit loops over pairs, parallel over rows, CPU only.
 
-Nothing but the result is stored, so no chunking is needed except in sample,
+Nothing but the result is stored, so no blocks are needed except in sample,
 where one block of rows holds the outcome of every draw.
 """
 
 import numpy as np
 from numba import njit, prange
 
-from common import row_chunks
+# Memory of one block of draws (one byte per pair). The threads share the rows
+# of a block, so it must hold many rows.
+DRAW_BYTES = 2**27
 
 
 @njit(parallel=True)
@@ -61,8 +63,10 @@ def sample(delta, x, y, seed):
     """Draw one graph; returns the sources and targets of its edges."""
     # Distinct seeds, so that no two rows share a random stream.
     row_seeds = np.random.default_rng(seed).choice(2**32, size=len(x), replace=False)
+    rows = max(1, DRAW_BYTES // len(x))
     sources, targets = [], []
-    for a, b in row_chunks(len(x)):
+    for a in range(0, len(x), rows):
+        b = min(a + rows, len(x))
         i, j = np.nonzero(_draw_block(delta, x, y, a, b, row_seeds[a:b]))
         sources.append(i + a)
         targets.append(j)

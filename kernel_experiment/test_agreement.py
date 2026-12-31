@@ -80,6 +80,7 @@ def test_many_blocks(option, monkeypatch):
     k_out, k_in = ref_numpy.expected_degrees(delta, x, y)
 
     monkeypatch.setattr(common, "CHUNK_BYTES", 8 * len(x) * 50)  # 50 rows per block
+    monkeypatch.setattr(opt_numba, "DRAW_BYTES", len(x) * 50)
     assert len(common.row_chunks(len(x))) > 2
     assert option.expected_edges(delta, x, y) == pytest.approx(edges, rel=1e-10)
     np.testing.assert_allclose(option.expected_degrees(delta, x, y)[0], k_out)

@@ -25,18 +25,21 @@ from common import fit
 OPTIONS = ["ref_numpy", "opt_numba", "opt_torch", "opt_jax"]
 
 
-def best_of_two(function, *args):
-    """Result and time of the faster of two calls.
+def timed(function, *args):
+    """Result of a call and the seconds it took.
 
     The first call may include compilation (Numba once, JAX for every new
-    array size), which is not what we want to compare.
+    array size), which is not what we want to compare. It only matters for
+    short calls, so those are repeated once and the faster time is kept.
     """
-    seconds = []
-    for _ in range(2):
+    start = time.perf_counter()
+    result = function(*args)
+    seconds = time.perf_counter() - start
+    if seconds < 10:
         start = time.perf_counter()
         result = function(*args)
-        seconds.append(time.perf_counter() - start)
-    return result, min(seconds)
+        seconds = min(seconds, time.perf_counter() - start)
+    return result, seconds
 
 
 def peak_memory_gb():
@@ -50,11 +53,9 @@ def run_one(option_name, network):
     option = importlib.import_module(option_name)
     x, y, num_edges = networks.load(network)
     result = {"network": network, "option": option_name, "num_nodes": len(x)}
-    delta, result["fit_seconds"] = best_of_two(
-        fit, option.expected_edges, x, y, num_edges
-    )
-    _, result["degrees_seconds"] = best_of_two(option.expected_degrees, delta, x, y)
-    _, result["sample_seconds"] = best_of_two(option.sample, delta, x, y, 0)
+    delta, result["fit_seconds"] = timed(fit, option.expected_edges, x, y, num_edges)
+    _, result["degrees_seconds"] = timed(option.expected_degrees, delta, x, y)
+    _, result["sample_seconds"] = timed(option.sample, delta, x, y, 0)
     result["peak_memory_gb"] = peak_memory_gb()
     if option_name == "opt_torch" and option.DEVICE.startswith("cuda"):
         result["peak_gpu_memory_gb"] = option.torch.cuda.max_memory_allocated() / 2**30
@@ -97,7 +98,7 @@ def main():
     parser.add_argument("--dense", action="store_true")
     parser.add_argument("--large", action="store_true")
     parser.add_argument("--chunk-bytes", type=int, default=common.CHUNK_BYTES)
-    parser.add_argument("--timeout", type=float, default=1200, help="seconds per pair")
+    parser.add_argument("--timeout", type=float, default=1800, help="seconds per pair")
     parser.add_argument("--one", nargs=2, help=argparse.SUPPRESS)
     args = parser.parse_args()
 
