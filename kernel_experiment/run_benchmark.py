@@ -29,13 +29,13 @@ def timed(function, *args):
     """Result of a call and the seconds it took.
 
     The first call may include compilation (Numba once, JAX for every new
-    array size), which is not what we want to compare. It only matters for
-    short calls, so those are repeated once and the faster time is kept.
+    array size, up to a minute), which is not what we want to compare. Calls
+    under two minutes are therefore repeated once and the faster time is kept.
     """
     start = time.perf_counter()
     result = function(*args)
     seconds = time.perf_counter() - start
-    if seconds < 10:
+    if seconds < 120:
         start = time.perf_counter()
         result = function(*args)
         seconds = min(seconds, time.perf_counter() - start)

@@ -54,6 +54,6 @@ it finds one, and JAX does once installed with GPU support
   best on a CPU; try `134217728`, that is 128 MB, on a GPU)
 - `--timeout` sets the seconds allowed per option and network (default 1800)
 
-Calls shorter than 10 seconds are timed twice and the faster one is kept, so
+Calls shorter than two minutes are timed twice and the faster one is kept, so
 that compilation is not counted. Networks are downloaded once to
 `~/.cache/graph-ensembles/netzschleuder` and are never stored in the repository.

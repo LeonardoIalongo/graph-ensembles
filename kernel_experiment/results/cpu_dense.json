@@ -1,0 +1,156 @@
+{
+ "dense": true,
+ "chunk_bytes": 1048576,
+ "environment": {
+  "cpu": "AMD Ryzen 7 PRO 4750G with Radeon Graphics",
+  "cpu_threads": 16,
+  "memory_gb": 14.428977966308594,
+  "gpu": null,
+  "jax_devices": [
+   "cpu:0"
+  ],
+  "python": "3.13.12",
+  "numpy": "2.4.3",
+  "numba": "0.64.0",
+  "torch": "2.16.0+cu132",
+  "jax": "0.12.2",
+  "commit": "1f273240d6322f89ebcccf574406be4c7b9f2cf7"
+ },
+ "results": [
+  {
+   "network": "macaques",
+   "option": "ref_numpy",
+   "num_nodes": 62,
+   "fit_seconds": 0.00015685599646531045,
+   "degrees_seconds": 2.6639994757715613e-05,
+   "sample_seconds": 8.948900358518586e-05,
+   "peak_memory_gb": 0.06979751586914062
+  },
+  {
+   "network": "residence_hall",
+   "option": "ref_numpy",
+   "num_nodes": 217,
+   "fit_seconds": 0.0005881300021428615,
+   "degrees_seconds": 0.00011049799650209025,
+   "sample_seconds": 0.0004134410046390258,
+   "peak_memory_gb": 0.07126617431640625
+  },
+  {
+   "network": "polblogs",
+   "option": "ref_numpy",
+   "num_nodes": 1490,
+   "fit_seconds": 0.1219564220009488,
+   "degrees_seconds": 0.017418192997865845,
+   "sample_seconds": 0.026620273994922172,
+   "peak_memory_gb": 0.12250900268554688
+  },
+  {
+   "network": "bitcoin_alpha",
+   "option": "ref_numpy",
+   "num_nodes": 3783,
+   "fit_seconds": 0.7038561060035136,
+   "degrees_seconds": 0.0987205570054357,
+   "sample_seconds": 0.18880170399643248,
+   "peak_memory_gb": 0.40425872802734375
+  },
+  {
+   "network": "advogato",
+   "option": "ref_numpy",
+   "num_nodes": 14006,
+   "fit_seconds": 6.959015681000892,
+   "degrees_seconds": 1.5489269929967122,
+   "sample_seconds": 2.8014399079984287,
+   "peak_memory_gb": 4.639949798583984
+  },
+  {
+   "network": "macaques",
+   "option": "opt_torch",
+   "num_nodes": 62,
+   "fit_seconds": 0.00033327900018775836,
+   "degrees_seconds": 7.246700261021033e-05,
+   "sample_seconds": 0.00015162600175244734,
+   "peak_memory_gb": 0.54437255859375
+  },
+  {
+   "network": "residence_hall",
+   "option": "opt_torch",
+   "num_nodes": 217,
+   "fit_seconds": 0.001058137000654824,
+   "degrees_seconds": 0.000323610998748336,
+   "sample_seconds": 0.0010928729971055873,
+   "peak_memory_gb": 0.5469703674316406
+  },
+  {
+   "network": "polblogs",
+   "option": "opt_torch",
+   "num_nodes": 1490,
+   "fit_seconds": 0.15988131600170163,
+   "degrees_seconds": 0.024625799000205006,
+   "sample_seconds": 0.03853224200429395,
+   "peak_memory_gb": 0.6119346618652344
+  },
+  {
+   "network": "bitcoin_alpha",
+   "option": "opt_torch",
+   "num_nodes": 3783,
+   "fit_seconds": 1.1984656510030618,
+   "degrees_seconds": 0.17111178699997254,
+   "sample_seconds": 0.30142780899768695,
+   "peak_memory_gb": 0.9717369079589844
+  },
+  {
+   "network": "advogato",
+   "option": "opt_torch",
+   "num_nodes": 14006,
+   "fit_seconds": 12.020222071005264,
+   "degrees_seconds": 2.5629396369986353,
+   "sample_seconds": 4.243060029002663,
+   "peak_memory_gb": 6.394817352294922
+  },
+  {
+   "network": "macaques",
+   "option": "opt_jax",
+   "num_nodes": 62,
+   "fit_seconds": 0.0014900319947628304,
+   "degrees_seconds": 0.0006932079995749518,
+   "sample_seconds": 0.0023362299980362877,
+   "peak_memory_gb": 0.2817039489746094
+  },
+  {
+   "network": "residence_hall",
+   "option": "opt_jax",
+   "num_nodes": 217,
+   "fit_seconds": 0.0031481629994232208,
+   "degrees_seconds": 0.0007942290030769072,
+   "sample_seconds": 0.0037342200012062676,
+   "peak_memory_gb": 0.2778282165527344
+  },
+  {
+   "network": "polblogs",
+   "option": "opt_jax",
+   "num_nodes": 1490,
+   "fit_seconds": 0.0807598089959356,
+   "degrees_seconds": 0.009091752996027935,
+   "sample_seconds": 0.08979129799990915,
+   "peak_memory_gb": 0.423736572265625
+  },
+  {
+   "network": "bitcoin_alpha",
+   "option": "opt_jax",
+   "num_nodes": 3783,
+   "fit_seconds": 0.49359162600012496,
+   "degrees_seconds": 0.05746904999978142,
+   "sample_seconds": 0.6347148080021725,
+   "peak_memory_gb": 0.68017578125
+  },
+  {
+   "network": "advogato",
+   "option": "opt_jax",
+   "num_nodes": 14006,
+   "fit_seconds": 4.340587271995901,
+   "degrees_seconds": 0.9807915019991924,
+   "sample_seconds": 8.26304459200037,
+   "peak_memory_gb": 5.047889709472656
+  }
+ ]
+}

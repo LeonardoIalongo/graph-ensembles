@@ -30,6 +30,8 @@ def draw(axis, runs, measure):
     for run in runs:
         for option, colour in COLOURS.items():
             points = [r for r in run["results"] if r["option"] == option]
+            if not points:
+                continue
             axis.loglog(
                 [p["num_nodes"] for p in points],
                 [p[measure] for p in points],
@@ -53,15 +55,17 @@ def main():
     figure, axes = plt.subplots(1, 3, figsize=(13, 4.2), sharey=True)
     for axis, measure in zip(axes, list(PANELS)[:3]):
         draw(axis, runs, measure)
-    axes[0].legend(frameon=False, fontsize=8)
+    figure.legend(
+        *axes[0].get_legend_handles_labels(), loc="lower center", ncols=7, frameon=False
+    )
     figure.suptitle(f"Time by operation, {hardware}", x=0.01, ha="left")
-    figure.tight_layout()
+    figure.tight_layout(rect=(0, 0.07, 1, 1))
     figure.savefig(f"{name}_time.png", dpi=150)
 
-    figure, axis = plt.subplots(figsize=(6, 4.2))
+    figure, axis = plt.subplots(figsize=(7, 4.5))
     draw(axis, runs, "peak_memory_gb")
     axis.legend(frameon=False, fontsize=8)
-    figure.suptitle(f"Peak memory of the process, {hardware}", x=0.01, ha="left")
+    figure.suptitle(f"Peak memory, {hardware}", x=0.01, ha="left", fontsize=10)
     figure.tight_layout()
     figure.savefig(f"{name}_memory.png", dpi=150)
 
