@@ -30,6 +30,8 @@ NETWORKS = [
 LARGE_NETWORKS = [
     "academia_edu",  # 200 169
     "stanford_web",  # 281 904
+    "citeseer",  # 384 413
+    "berkstan_web",  # 685 231
     "google_web",  # 916 428
 ]
 
