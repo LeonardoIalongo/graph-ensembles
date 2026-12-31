@@ -97,6 +97,7 @@ def main():
     parser.add_argument("output", nargs="?", default="results.json")
     parser.add_argument("--dense", action="store_true")
     parser.add_argument("--large", action="store_true")
+    parser.add_argument("--options", nargs="+", default=OPTIONS)
     parser.add_argument("--chunk-bytes", type=int, default=common.CHUNK_BYTES)
     parser.add_argument("--timeout", type=float, default=1800, help="seconds per pair")
     parser.add_argument("--one", nargs=2, help=argparse.SUPPRESS)
@@ -108,7 +109,7 @@ def main():
 
     names = networks.NETWORKS + (networks.LARGE_NETWORKS if args.large else [])
     # Numba never stores the matrix, so it has no dense variant.
-    options = [o for o in OPTIONS if not (args.dense and o == "opt_numba")]
+    options = [o for o in args.options if not (args.dense and o == "opt_numba")]
     env = dict(
         os.environ,
         KERNEL_DENSE="1" if args.dense else "0",

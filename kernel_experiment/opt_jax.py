@@ -56,12 +56,12 @@ def expected_edges(delta, x, y):
 def expected_degrees(delta, x, y):
     """Expected out-degree and in-degree of every node."""
     x, y = jnp.asarray(x, jnp.float64), jnp.asarray(y, jnp.float64)
-    k_out, k_in = [], jnp.zeros(len(x))
+    k_out, k_in = np.zeros(len(x)), jnp.zeros(len(x))
     for a, b in row_chunks(len(x)):
         row_sums, column_sums = _degrees_block(delta, x, y, jnp.arange(a, b))
-        k_out.append(row_sums)
+        k_out[a:b] = row_sums
         k_in += column_sums
-    return np.asarray(jnp.concatenate(k_out)), np.asarray(k_in)
+    return k_out, np.asarray(k_in)
 
 
 def sample(delta, x, y, seed):
@@ -71,7 +71,9 @@ def sample(delta, x, y, seed):
     sources, targets = [], []
     for a, b in row_chunks(len(x)):
         key, block_key = jax.random.split(key)
-        i, j = jnp.nonzero(_sample_block(delta, x, y, jnp.arange(a, b), block_key))
+        # The number of edges is not known in advance, which compiled JAX
+        # code cannot handle, so the edges are extracted with NumPy.
+        i, j = np.nonzero(_sample_block(delta, x, y, jnp.arange(a, b), block_key))
         sources.append(i + a)
         targets.append(j)
-    return np.asarray(jnp.concatenate(sources)), np.asarray(jnp.concatenate(targets))
+    return np.concatenate(sources), np.concatenate(targets)
