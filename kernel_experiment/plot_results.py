@@ -50,7 +50,8 @@ def draw(axis, runs, measure):
 def main():
     name, *paths = sys.argv[1:]
     runs = [json.load(open(path)) for path in paths]
-    hardware = runs[0]["environment"]["gpu"] or runs[0]["environment"]["cpu"]
+    environment = runs[0]["environment"]
+    hardware = ", ".join(filter(None, [environment["gpu"], environment["cpu"]]))
 
     figure, axes = plt.subplots(1, 3, figsize=(13, 4.2), sharey=True)
     for axis, measure in zip(axes, list(PANELS)[:3]):

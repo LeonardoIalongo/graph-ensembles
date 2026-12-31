@@ -59,6 +59,29 @@ def _draw_block(delta, x, y, a, b, row_seeds):
     return drawn
 
 
+@njit(parallel=True)
+def _edges_block(drawn, a):
+    """Sources and targets of the edges drawn in a block starting at row a.
+
+    Same result as np.nonzero, but in parallel: count the edges of every row,
+    then let each row write its own edges at the right place.
+    """
+    start = np.zeros(len(drawn) + 1, dtype=np.int64)
+    for r in prange(len(drawn)):
+        start[r + 1] = drawn[r].sum()
+    start = np.cumsum(start)
+    sources = np.empty(start[-1], dtype=np.int64)
+    targets = np.empty(start[-1], dtype=np.int64)
+    for r in prange(len(drawn)):
+        k = start[r]
+        for j in range(drawn.shape[1]):
+            if drawn[r, j]:
+                sources[k] = a + r
+                targets[k] = j
+                k += 1
+    return sources, targets
+
+
 def sample(delta, x, y, seed):
     """Draw one graph; returns the sources and targets of its edges."""
     # Distinct seeds, so that no two rows share a random stream.
@@ -67,7 +90,7 @@ def sample(delta, x, y, seed):
     sources, targets = [], []
     for a in range(0, len(x), rows):
         b = min(a + rows, len(x))
-        i, j = np.nonzero(_draw_block(delta, x, y, a, b, row_seeds[a:b]))
-        sources.append(i + a)
+        i, j = _edges_block(_draw_block(delta, x, y, a, b, row_seeds[a:b]), a)
+        sources.append(i)
         targets.append(j)
     return np.concatenate(sources), np.concatenate(targets)
