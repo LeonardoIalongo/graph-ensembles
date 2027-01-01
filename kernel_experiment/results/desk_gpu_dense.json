@@ -1,0 +1,116 @@
+{
+ "dense": true,
+ "chunk_bytes": 1048576,
+ "environment": {
+  "cpu": "AMD Ryzen 7 7700X 8-Core Processor",
+  "cpu_threads": 16,
+  "memory_gb": 30.007850646972656,
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "jax_devices": [
+   "cuda:0"
+  ],
+  "python": "3.14.4",
+  "numpy": "2.4.3",
+  "numba": "0.64.0",
+  "torch": "2.16.0+cu132",
+  "jax": "0.12.2",
+  "commit": "02ca49052ef297cfdd755764800abaa101455663"
+ },
+ "results": [
+  {
+   "network": "macaques",
+   "option": "opt_torch",
+   "num_nodes": 62,
+   "fit_seconds": 0.0005664780001097824,
+   "degrees_seconds": 0.00011498499952722341,
+   "sample_seconds": 0.0001695869996183319,
+   "peak_memory_gb": 1.122283935546875,
+   "peak_gpu_memory_gb": 0.000125885009765625
+  },
+  {
+   "network": "residence_hall",
+   "option": "opt_torch",
+   "num_nodes": 217,
+   "fit_seconds": 0.0005361200001061661,
+   "degrees_seconds": 0.00012287900062801782,
+   "sample_seconds": 0.00018507599997974467,
+   "peak_memory_gb": 1.1230049133300781,
+   "peak_gpu_memory_gb": 0.00141143798828125
+  },
+  {
+   "network": "polblogs",
+   "option": "opt_torch",
+   "num_nodes": 1490,
+   "fit_seconds": 0.004994752998754848,
+   "degrees_seconds": 0.0007187709998106584,
+   "sample_seconds": 0.0010075499994854908,
+   "peak_memory_gb": 1.1236419677734375,
+   "peak_gpu_memory_gb": 0.06621170043945312
+  },
+  {
+   "network": "bitcoin_alpha",
+   "option": "opt_torch",
+   "num_nodes": 3783,
+   "fit_seconds": 0.03847813199899974,
+   "degrees_seconds": 0.005528379000679706,
+   "sample_seconds": 0.006404002999261138,
+   "peak_memory_gb": 1.1245841979980469,
+   "peak_gpu_memory_gb": 0.42980194091796875
+  },
+  {
+   "network": "advogato",
+   "option": "opt_torch",
+   "num_nodes": 14006,
+   "fit_seconds": 0.4157372640001995,
+   "degrees_seconds": 0.07813451400033955,
+   "sample_seconds": 0.0883511140000337,
+   "peak_memory_gb": 1.1259689331054688,
+   "peak_gpu_memory_gb": 5.846681594848633
+  },
+  {
+   "network": "macaques",
+   "option": "opt_jax",
+   "num_nodes": 62,
+   "fit_seconds": 0.001980156001081923,
+   "degrees_seconds": 0.0009536400011711521,
+   "sample_seconds": 0.003474875999017968,
+   "peak_memory_gb": 1.5453338623046875
+  },
+  {
+   "network": "residence_hall",
+   "option": "opt_jax",
+   "num_nodes": 217,
+   "fit_seconds": 0.001536267000119551,
+   "degrees_seconds": 0.001006439000775572,
+   "sample_seconds": 0.0030109899998933543,
+   "peak_memory_gb": 1.5752944946289062
+  },
+  {
+   "network": "polblogs",
+   "option": "opt_jax",
+   "num_nodes": 1490,
+   "fit_seconds": 0.004288303998691845,
+   "degrees_seconds": 0.0014527219991578022,
+   "sample_seconds": 0.0036871920001431135,
+   "peak_memory_gb": 1.5747146606445312
+  },
+  {
+   "network": "bitcoin_alpha",
+   "option": "opt_jax",
+   "num_nodes": 3783,
+   "fit_seconds": 0.013710270999581553,
+   "degrees_seconds": 0.00334557499991206,
+   "sample_seconds": 0.01551696400019864,
+   "peak_memory_gb": 1.5613021850585938
+  },
+  {
+   "network": "advogato",
+   "option": "opt_jax",
+   "num_nodes": 14006,
+   "fit_seconds": 0.1831696249992092,
+   "degrees_seconds": 0.041639363998910994,
+   "sample_seconds": 0.22426314000040293,
+   "peak_memory_gb": 1.5736961364746094
+  }
+ ]
+}
