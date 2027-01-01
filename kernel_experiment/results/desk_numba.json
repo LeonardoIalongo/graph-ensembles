@@ -124,6 +124,15 @@
    "degrees_seconds": 112.87370937500236,
    "sample_seconds": 460.657957960997,
    "peak_memory_gb": 0.7754173278808594
+  },
+  {
+   "network": "google_web",
+   "option": "opt_numba",
+   "num_nodes": 916428,
+   "fit_seconds": 376.4592718999993,
+   "degrees_seconds": 201.93023522799922,
+   "sample_seconds": 832.2731279840009,
+   "peak_memory_gb": 0.5558509826660156
   }
  ]
 }
