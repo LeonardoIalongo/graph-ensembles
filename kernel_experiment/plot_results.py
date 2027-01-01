@@ -16,9 +16,11 @@ COLOURS = {
     "opt_numba": "#f47230",
     "opt_torch": "#00b894",
     "opt_jax": "#f2a600",
+    "ref_nemtropy:newton": "#7a5cd6",
+    "ref_nemtropy:fixed-point": "#b9a6ee",
 }
 PANELS = {
-    "fit_seconds": "Fit of delta (s)",
+    "fit_seconds": "Fit (s)",
     "degrees_seconds": "Expected degrees (s)",
     "sample_seconds": "Sample one graph (s)",
     "peak_memory_gb": "Peak memory (GB)",
@@ -29,7 +31,9 @@ def draw(axis, runs, measure):
     """One line per option and per run (chunked or dense)."""
     for run in runs:
         for option, colour in COLOURS.items():
-            points = [r for r in run["results"] if r["option"] == option]
+            points = [
+                r for r in run["results"] if r["option"] == option and measure in r
+            ]
             if not points:
                 continue
             axis.loglog(

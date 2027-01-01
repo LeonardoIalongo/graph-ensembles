@@ -6,11 +6,14 @@ The same command runs on CPU and GPU: PyTorch and JAX use the GPU when they
 find one. Each (network, option) pair runs in its own process, so that its
 peak memory is its own and a crash or timeout does not stop the benchmark.
 Options: --dense stores the full matrix, --large adds the large networks,
---chunk-bytes sets the memory of one block of rows (try 2**27 on a GPU).
+--chunk-bytes sets the memory of one block of rows (try 2**27 on a GPU),
+--model configuration fits one parameter per degree instead of a single delta
+and adds NEMtropy, which only fits, with two of its solvers.
 """
 
 import argparse
 import importlib
+import importlib.metadata
 import json
 import os
 import platform
@@ -20,9 +23,10 @@ import time
 
 import common
 import networks
-from common import fit
+from common import fit, fit_degrees
 
 OPTIONS = ["ref_numpy", "opt_numba", "opt_torch", "opt_jax"]
+NEMTROPY = ["ref_nemtropy:newton", "ref_nemtropy:fixed-point"]
 
 
 def timed(function, *args):
@@ -48,12 +52,26 @@ def peak_memory_gb():
     return int(line.split()[1]) / 2**20
 
 
-def run_one(option_name, network):
+def run_one(option_name, network, model):
     """Time the three operations of one option on one network."""
-    option = importlib.import_module(option_name)
+    module_name, _, method = option_name.partition(":")
+    option = importlib.import_module(module_name)
     x, y, num_edges = networks.load(network)
     result = {"network": network, "option": option_name, "num_nodes": len(x)}
-    delta, result["fit_seconds"] = timed(fit, option.expected_edges, x, y, num_edges)
+    if method:  # NEMtropy: the fit only, with the largest error on a degree
+        fitted, result["fit_seconds"] = timed(option.fit_degrees, x, y, method)
+        result["degree_error"] = fitted[2]
+        result["peak_memory_gb"] = peak_memory_gb()
+        return result
+    if model == "fitness":
+        delta, result["fit_seconds"] = timed(
+            fit, option.expected_edges, x, y, num_edges
+        )
+    else:  # the degrees are replaced by the parameters that reproduce them
+        fitted, result["fit_seconds"] = timed(
+            fit_degrees, option.expected_degrees, x, y
+        )
+        delta, (x, y, result["fit_iterations"]) = 1.0, fitted
     _, result["degrees_seconds"] = timed(option.expected_degrees, delta, x, y)
     _, result["sample_seconds"] = timed(option.sample, delta, x, y, 0)
     result["peak_memory_gb"] = peak_memory_gb()
@@ -88,6 +106,7 @@ def environment():
         "numba": numba.__version__,
         "torch": torch.__version__,
         "jax": jax.__version__,
+        "nemtropy": importlib.metadata.version("nemtropy"),
         "commit": commit.stdout.strip(),
     }
 
@@ -97,10 +116,13 @@ def main():
     parser.add_argument("output", nargs="?", default="results.json")
     parser.add_argument("--dense", action="store_true")
     parser.add_argument("--large", action="store_true")
-    parser.add_argument("--options", nargs="+", default=OPTIONS)
+    parser.add_argument(
+        "--model", choices=["fitness", "configuration"], default="fitness"
+    )
+    parser.add_argument("--options", nargs="+")
     parser.add_argument("--chunk-bytes", type=int, default=common.CHUNK_BYTES)
     parser.add_argument("--timeout", type=float, default=1800, help="seconds per pair")
-    parser.add_argument("--one", nargs=2, help=argparse.SUPPRESS)
+    parser.add_argument("--one", nargs=3, help=argparse.SUPPRESS)
     args = parser.parse_args()
 
     if args.one:
@@ -109,13 +131,16 @@ def main():
 
     names = networks.NETWORKS + (networks.LARGE_NETWORKS if args.large else [])
     # Numba never stores the matrix, so it has no dense variant.
-    options = [o for o in args.options if not (args.dense and o == "opt_numba")]
+    default = OPTIONS + (NEMTROPY if args.model == "configuration" else [])
+    options = args.options or default
+    options = [o for o in options if not (args.dense and o == "opt_numba")]
     env = dict(
         os.environ,
         KERNEL_DENSE="1" if args.dense else "0",
         KERNEL_CHUNK_BYTES=str(args.chunk_bytes),
     )
     output = {
+        "model": args.model,
         "dense": args.dense,
         "chunk_bytes": args.chunk_bytes,
         "environment": environment(),
@@ -123,7 +148,7 @@ def main():
     }
     for option in options:
         for name in names:  # ordered by size: stop an option at its first failure
-            command = [sys.executable, __file__, "--one", option, name]
+            command = [sys.executable, __file__, "--one", option, name, args.model]
             try:
                 done = subprocess.run(
                     command,
