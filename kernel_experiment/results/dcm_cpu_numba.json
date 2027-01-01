@@ -1,0 +1,153 @@
+{
+ "model": "configuration",
+ "dense": false,
+ "chunk_bytes": 1048576,
+ "environment": {
+  "cpu": "AMD Ryzen 7 PRO 4750G with Radeon Graphics",
+  "cpu_threads": 16,
+  "memory_gb": 14.428977966308594,
+  "gpu": null,
+  "jax_devices": [
+   "cpu:0"
+  ],
+  "python": "3.13.12",
+  "numpy": "2.4.3",
+  "numba": "0.64.0",
+  "torch": "2.16.0+cu132",
+  "jax": "0.12.2",
+  "nemtropy": "4.0.0",
+  "commit": "0cc1749011563504e69d0202176dddc0287f3e45"
+ },
+ "results": [
+  {
+   "network": "macaques",
+   "option": "opt_numba",
+   "num_nodes": 62,
+   "fit_seconds": 0.0019018140155822039,
+   "fit_iterations": 25,
+   "degrees_seconds": 1.275399699807167e-05,
+   "sample_seconds": 0.00019417799194343388,
+   "peak_memory_gb": 0.22840118408203125
+  },
+  {
+   "network": "residence_hall",
+   "option": "opt_numba",
+   "num_nodes": 217,
+   "fit_seconds": 0.0009595479932613671,
+   "fit_iterations": 10,
+   "degrees_seconds": 2.4706998374313116e-05,
+   "sample_seconds": 0.00028464902425184846,
+   "peak_memory_gb": 0.22859954833984375
+  },
+  {
+   "network": "polblogs",
+   "option": "opt_numba",
+   "num_nodes": 1490,
+   "fit_seconds": 0.012724089989205822,
+   "fit_iterations": 15,
+   "degrees_seconds": 0.0006444210011977702,
+   "sample_seconds": 0.011647359991911799,
+   "peak_memory_gb": 0.2309417724609375
+  },
+  {
+   "network": "bitcoin_alpha",
+   "option": "opt_numba",
+   "num_nodes": 3783,
+   "fit_seconds": 0.06646973799797706,
+   "fit_iterations": 11,
+   "degrees_seconds": 0.004140945995459333,
+   "sample_seconds": 0.020100677997106686,
+   "peak_memory_gb": 0.24254989624023438
+  },
+  {
+   "network": "advogato",
+   "option": "opt_numba",
+   "num_nodes": 14006,
+   "fit_seconds": 0.6986210779868998,
+   "fit_iterations": 12,
+   "degrees_seconds": 0.057135159004246816,
+   "sample_seconds": 0.2858834500075318,
+   "peak_memory_gb": 0.3546295166015625
+  },
+  {
+   "network": "word_assoc",
+   "option": "opt_numba",
+   "num_nodes": 23132,
+   "fit_seconds": 1.273812261002604,
+   "fit_iterations": 8,
+   "degrees_seconds": 0.156484964012634,
+   "sample_seconds": 0.8178380590106826,
+   "peak_memory_gb": 0.36292266845703125
+  },
+  {
+   "network": "linux",
+   "option": "opt_numba",
+   "num_nodes": 30837,
+   "fit_seconds": 3.408766810025554,
+   "fit_iterations": 12,
+   "degrees_seconds": 0.27982054301537573,
+   "sample_seconds": 1.3789913799846545,
+   "peak_memory_gb": 0.3603324890136719
+  },
+  {
+   "network": "slashdot_zoo",
+   "option": "opt_numba",
+   "num_nodes": 79120,
+   "fit_seconds": 19.09232032400905,
+   "fit_iterations": 10,
+   "degrees_seconds": 1.923524957994232,
+   "sample_seconds": 9.358402441983344,
+   "peak_memory_gb": 0.3708915710449219
+  },
+  {
+   "network": "academia_edu",
+   "option": "opt_numba",
+   "num_nodes": 200169,
+   "fit_seconds": 102.43956690299092,
+   "fit_iterations": 8,
+   "degrees_seconds": 12.699673313007224,
+   "sample_seconds": 59.130439364002086,
+   "peak_memory_gb": 0.40157318115234375
+  },
+  {
+   "network": "stanford_web",
+   "option": "opt_numba",
+   "num_nodes": 281904,
+   "fit_seconds": 227.8257778600091,
+   "fit_iterations": 9,
+   "degrees_seconds": 25.240763559995685,
+   "sample_seconds": 124.37553293601377,
+   "peak_memory_gb": 0.3974761962890625
+  },
+  {
+   "network": "citeseer",
+   "option": "opt_numba",
+   "num_nodes": 384413,
+   "fit_seconds": 234.92735164798796,
+   "fit_iterations": 5,
+   "degrees_seconds": 46.92144769401057,
+   "sample_seconds": 219.7100149220205,
+   "peak_memory_gb": 0.3929634094238281
+  },
+  {
+   "network": "berkstan_web",
+   "option": "opt_numba",
+   "num_nodes": 685231,
+   "fit_seconds": 1375.3556986539916,
+   "fit_iterations": 9,
+   "degrees_seconds": 153.1080479590164,
+   "sample_seconds": 729.9464666740096,
+   "peak_memory_gb": 0.6906089782714844
+  },
+  {
+   "network": "google_web",
+   "option": "opt_numba",
+   "num_nodes": 916428,
+   "fit_seconds": 1645.4516942189948,
+   "fit_iterations": 6,
+   "degrees_seconds": 274.45222360501066,
+   "sample_seconds": 1339.5277636999963,
+   "peak_memory_gb": 0.6343994140625
+  }
+ ]
+}
