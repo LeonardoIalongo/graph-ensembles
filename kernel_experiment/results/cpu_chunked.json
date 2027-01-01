@@ -14,7 +14,7 @@
   "numba": "0.64.0",
   "torch": "2.16.0+cu132",
   "jax": "0.12.2",
-  "commit": "1f273240d6322f89ebcccf574406be4c7b9f2cf7"
+  "commit": "7c9ca0fd5bf0dc2e3f3084f0c7134e31ad44269e"
  },
  "results": [
   {
@@ -97,87 +97,6 @@
    "degrees_seconds": 225.479367336,
    "sample_seconds": 374.31173854400004,
    "peak_memory_gb": 0.22646713256835938
-  },
-  {
-   "network": "macaques",
-   "option": "opt_numba",
-   "num_nodes": 62,
-   "fit_seconds": 7.84700005169725e-05,
-   "degrees_seconds": 1.6059999325079843e-05,
-   "sample_seconds": 0.00019884799985447899,
-   "peak_memory_gb": 0.226959228515625
-  },
-  {
-   "network": "residence_hall",
-   "option": "opt_numba",
-   "num_nodes": 217,
-   "fit_seconds": 0.01603005499964638,
-   "degrees_seconds": 3.475599987723399e-05,
-   "sample_seconds": 0.0003974350001954008,
-   "peak_memory_gb": 0.2269439697265625
-  },
-  {
-   "network": "polblogs",
-   "option": "opt_numba",
-   "num_nodes": 1490,
-   "fit_seconds": 0.00270191299932776,
-   "degrees_seconds": 0.0007974050004122546,
-   "sample_seconds": 0.008651205998830847,
-   "peak_memory_gb": 0.22971725463867188
-  },
-  {
-   "network": "bitcoin_alpha",
-   "option": "opt_numba",
-   "num_nodes": 3783,
-   "fit_seconds": 0.01699457599897869,
-   "degrees_seconds": 0.004235055999743054,
-   "sample_seconds": 0.047885611000310746,
-   "peak_memory_gb": 0.240966796875
-  },
-  {
-   "network": "advogato",
-   "option": "opt_numba",
-   "num_nodes": 14006,
-   "fit_seconds": 0.21196633100043982,
-   "degrees_seconds": 0.058431203999134596,
-   "sample_seconds": 0.6766055460011557,
-   "peak_memory_gb": 0.3534355163574219
-  },
-  {
-   "network": "word_assoc",
-   "option": "opt_numba",
-   "num_nodes": 23132,
-   "fit_seconds": 0.5262526919996162,
-   "degrees_seconds": 0.16269122999983665,
-   "sample_seconds": 1.8356689900010679,
-   "peak_memory_gb": 0.3640022277832031
-  },
-  {
-   "network": "linux",
-   "option": "opt_numba",
-   "num_nodes": 30837,
-   "fit_seconds": 1.2126493750001828,
-   "degrees_seconds": 0.2952083349991881,
-   "sample_seconds": 3.2832342149995384,
-   "peak_memory_gb": 0.3600807189941406
-  },
-  {
-   "network": "slashdot_zoo",
-   "option": "opt_numba",
-   "num_nodes": 79120,
-   "fit_seconds": 5.9049968639992585,
-   "degrees_seconds": 2.0519398159995035,
-   "sample_seconds": 22.584755878999204,
-   "peak_memory_gb": 0.36486053466796875
-  },
-  {
-   "network": "academia_edu",
-   "option": "opt_numba",
-   "num_nodes": 200169,
-   "fit_seconds": 40.08678502600014,
-   "degrees_seconds": 15.057704958000613,
-   "sample_seconds": 148.26166302800084,
-   "peak_memory_gb": 0.3895072937011719
   },
   {
    "network": "macaques",
@@ -331,6 +250,123 @@
    "degrees_seconds": 21.346176689003187,
    "sample_seconds": 218.31043017799675,
    "peak_memory_gb": 1.5301094055175781
+  },
+  {
+   "network": "macaques",
+   "option": "opt_numba",
+   "num_nodes": 62,
+   "fit_seconds": 7.68449972383678e-05,
+   "degrees_seconds": 1.592999615240842e-05,
+   "sample_seconds": 0.00019244299619458616,
+   "peak_memory_gb": 0.23493194580078125
+  },
+  {
+   "network": "residence_hall",
+   "option": "opt_numba",
+   "num_nodes": 217,
+   "fit_seconds": 0.011045099992770702,
+   "degrees_seconds": 3.458499850239605e-05,
+   "sample_seconds": 0.016988674993626773,
+   "peak_memory_gb": 0.2349853515625
+  },
+  {
+   "network": "polblogs",
+   "option": "opt_numba",
+   "num_nodes": 1490,
+   "fit_seconds": 0.020322194002801552,
+   "degrees_seconds": 0.0008684190106578171,
+   "sample_seconds": 0.003419271990424022,
+   "peak_memory_gb": 0.23795700073242188
+  },
+  {
+   "network": "bitcoin_alpha",
+   "option": "opt_numba",
+   "num_nodes": 3783,
+   "fit_seconds": 0.01624810800421983,
+   "degrees_seconds": 0.004076691999216564,
+   "sample_seconds": 0.018930959005956538,
+   "peak_memory_gb": 0.24890899658203125
+  },
+  {
+   "network": "advogato",
+   "option": "opt_numba",
+   "num_nodes": 14006,
+   "fit_seconds": 0.20541287600644864,
+   "degrees_seconds": 0.0651215820107609,
+   "sample_seconds": 0.28559381200466305,
+   "peak_memory_gb": 0.36141204833984375
+  },
+  {
+   "network": "word_assoc",
+   "option": "opt_numba",
+   "num_nodes": 23132,
+   "fit_seconds": 0.5015930020017549,
+   "degrees_seconds": 0.1539011529966956,
+   "sample_seconds": 0.790629479000927,
+   "peak_memory_gb": 0.3696479797363281
+  },
+  {
+   "network": "linux",
+   "option": "opt_numba",
+   "num_nodes": 30837,
+   "fit_seconds": 1.1329654500004835,
+   "degrees_seconds": 0.27494855600525625,
+   "sample_seconds": 1.3960988199978601,
+   "peak_memory_gb": 0.3664207458496094
+  },
+  {
+   "network": "slashdot_zoo",
+   "option": "opt_numba",
+   "num_nodes": 79120,
+   "fit_seconds": 5.49331117598922,
+   "degrees_seconds": 1.836463902000105,
+   "sample_seconds": 8.96029843800352,
+   "peak_memory_gb": 0.3770256042480469
+  },
+  {
+   "network": "academia_edu",
+   "option": "opt_numba",
+   "num_nodes": 200169,
+   "fit_seconds": 35.82268409799144,
+   "degrees_seconds": 12.355437114994857,
+   "sample_seconds": 58.97320121800294,
+   "peak_memory_gb": 0.408355712890625
+  },
+  {
+   "network": "stanford_web",
+   "option": "opt_numba",
+   "num_nodes": 281904,
+   "fit_seconds": 71.94540410800255,
+   "degrees_seconds": 24.996649665990844,
+   "sample_seconds": 116.10060390399303,
+   "peak_memory_gb": 0.4385719299316406
+  },
+  {
+   "network": "citeseer",
+   "option": "opt_numba",
+   "num_nodes": 384413,
+   "fit_seconds": 100.44526690299972,
+   "degrees_seconds": 46.67021053399367,
+   "sample_seconds": 228.4756011540012,
+   "peak_memory_gb": 0.4012870788574219
+  },
+  {
+   "network": "berkstan_web",
+   "option": "opt_numba",
+   "num_nodes": 685231,
+   "fit_seconds": 438.3410578000039,
+   "degrees_seconds": 151.96174327599874,
+   "sample_seconds": 704.7737419900077,
+   "peak_memory_gb": 0.6930198669433594
+  },
+  {
+   "network": "google_web",
+   "option": "opt_numba",
+   "num_nodes": 916428,
+   "fit_seconds": 522.3105711000098,
+   "degrees_seconds": 271.8746744559903,
+   "sample_seconds": 1272.7244872929878,
+   "peak_memory_gb": 0.47142791748046875
   }
  ]
 }
