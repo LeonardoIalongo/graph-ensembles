@@ -12,16 +12,30 @@ from numba import njit, prange
 DRAW_BYTES = 2**27
 
 
+@njit
+def _edges_row(delta, x_i, y, i):
+    """Sum of p_ij over j != i, and its derivative with respect to delta."""
+    edges = 0.0
+    slope = 0.0
+    for j in range(len(y)):
+        if i != j:
+            xy = x_i * y[j]
+            edges += delta * xy / (1 + delta * xy)
+            slope += xy / (1 + delta * xy) ** 2
+    return edges, slope
+
+
 @njit(parallel=True)
 def expected_edges(delta, x, y):
     """Expected number of edges and its derivative with respect to delta."""
-    edges = slope = 0.0
+    edges = 0.0
+    slope = 0.0
     for i in prange(len(x)):
-        for j in range(len(y)):
-            if i != j:
-                xy = x[i] * y[j]
-                edges += delta * xy / (1 + delta * xy)
-                slope += xy / (1 + delta * xy) ** 2
+        # Each row is summed on its own first: adding billions of small terms
+        # to one large total loses too many digits for the fit to converge.
+        row_edges, row_slope = _edges_row(delta, x[i], y, i)
+        edges += row_edges
+        slope += row_slope
     return edges, slope
 
 
